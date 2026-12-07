@@ -9,7 +9,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -19,7 +19,6 @@ import com.example.printfast.model.JobsResponse;
 import com.example.printfast.model.PrintRequest;
 import com.example.printfast.network.ApiClient;
 import com.example.printfast.network.NetworkErrorUtils;
-import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -47,6 +46,7 @@ public class JobListActivity extends AppCompatActivity implements JobAdapter.OnJ
     private SwipeRefreshLayout swipeRefresh;
     private ProgressBar progressList;
     private MaterialCardView cardErrorBanner;
+    private MaterialCardView cardEmptyState;
     private TextView tvListError;
     private TextView tvEmptyJobs;
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
@@ -62,17 +62,18 @@ public class JobListActivity extends AppCompatActivity implements JobAdapter.OnJ
             mode = MODE_REQUESTER_ACTIVE;
         }
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        UiUtils.setupToolbar(this, toolbar, resolveTitle(), true);
+        UiUtils.setupFloatingHeader(this, R.id.btnBack, R.id.tvToolbarTitle, resolveTitle());
 
         swipeRefresh = findViewById(R.id.swipeRefresh);
         progressList = findViewById(R.id.progressList);
         cardErrorBanner = findViewById(R.id.cardErrorBanner);
+        cardEmptyState = findViewById(R.id.cardEmptyState);
         tvListError = findViewById(R.id.tvListError);
         tvEmptyJobs = findViewById(R.id.tvEmptyJobs);
 
         RecyclerView recyclerJobs = findViewById(R.id.recyclerJobs);
-        recyclerJobs.setLayoutManager(new LinearLayoutManager(this));
+        int spanCount = UiUtils.isWideScreen(this) ? 2 : 1;
+        recyclerJobs.setLayoutManager(new GridLayoutManager(this, spanCount));
         adapter = new JobAdapter(mode, this);
         recyclerJobs.setAdapter(adapter);
 
@@ -123,9 +124,9 @@ public class JobListActivity extends AppCompatActivity implements JobAdapter.OnJ
                         tvEmptyJobs.setText(MODE_OPERATOR_CANCELLED.equals(mode)
                                 ? "No cancelled print jobs in history."
                                 : "No active print jobs right now.");
-                        tvEmptyJobs.setVisibility(View.VISIBLE);
+                        cardEmptyState.setVisibility(View.VISIBLE);
                     } else {
-                        tvEmptyJobs.setVisibility(View.GONE);
+                        cardEmptyState.setVisibility(View.GONE);
                     }
                     return;
                 }

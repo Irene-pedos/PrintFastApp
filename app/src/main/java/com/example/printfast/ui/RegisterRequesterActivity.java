@@ -13,7 +13,6 @@ import com.example.printfast.R;
 import com.example.printfast.model.RegisterResponse;
 import com.example.printfast.network.ApiClient;
 import com.example.printfast.network.NetworkErrorUtils;
-import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -42,8 +41,7 @@ public class RegisterRequesterActivity extends AppCompatActivity {
         setContentView(R.layout.activity_register_requester);
         UiUtils.setupEdgeToEdge(this, findViewById(R.id.main));
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        UiUtils.setupToolbar(this, toolbar, getString(R.string.action_register_requester), true);
+        UiUtils.setupFloatingHeader(this, R.id.btnBack, R.id.tvToolbarTitle, getString(R.string.action_register_requester));
 
         tilFullName = findViewById(R.id.tilFullName);
         tilRegUsername = findViewById(R.id.tilRegUsername);

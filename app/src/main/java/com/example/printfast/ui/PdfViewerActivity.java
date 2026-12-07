@@ -23,7 +23,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.printfast.R;
-import com.google.android.material.appbar.MaterialToolbar;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -49,8 +48,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         String pdfPath = getIntent().getStringExtra(EXTRA_PDF_PATH);
         String title = getIntent().getStringExtra(EXTRA_TITLE);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        UiUtils.setupToolbar(this, toolbar, title != null ? title : "PDF Document", true);
+        UiUtils.setupFloatingHeader(this, R.id.btnBack, R.id.tvToolbarTitle, title != null ? title : "PDF Document");
 
         TextView tvPdfPageCount = findViewById(R.id.tvPdfPageCount);
         RecyclerView recyclerPdfPages = findViewById(R.id.recyclerPdfPages);

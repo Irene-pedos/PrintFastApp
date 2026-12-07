@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode: Deep Slate Obsidian + Frosted Glass + Muted Teal (#2DD4BF) -->
+    <color name="brand_accent">#2DD4BF</color>
+    <color name="brand_accent_tint">#1F2DD4BF</color>
+    <color name="on_accent">#042F2E</color>
+
+    <color name="surface_bg">#090D12</color>
+    <color name="glass_surface">#D9121A24</color>
+    <color name="glass_surface_subtle">#14FFFFFF</color>
+    <color name="glass_border">#26FFFFFF</color>
+
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+
+    <!-- Restrained Semantic Status Tints -->
+    <color name="status_pending_bg">#24F59E0B</color>
+    <color name="status_pending_fg">#FBBF24</color>
+    <color name="status_progress_bg">#242DD4BF</color>
+    <color name="status_progress_fg">#2DD4BF</color>
+    <color name="status_ready_bg">#2410B981</color>
+    <color name="status_ready_fg">#34D399</color>
+    <color name="status_cancelled_bg">#24EF4444</color>
+    <color name="status_cancelled_fg">#F87171</color>
+
+    <color name="error_bg">#24EF4444</color>
+    <color name="error_fg">#F87171</color>
+</resources>

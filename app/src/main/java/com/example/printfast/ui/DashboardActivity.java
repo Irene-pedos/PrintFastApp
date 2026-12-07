@@ -2,15 +2,18 @@ package com.example.printfast.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.printfast.R;
 import com.example.printfast.session.SessionManager;
 import com.google.android.material.button.MaterialButton;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -33,46 +36,67 @@ public class DashboardActivity extends AppCompatActivity {
         TextView tvUsernameSub = findViewById(R.id.tvUsernameSub);
         TextView tvRoleBadge = findViewById(R.id.tvRoleBadge);
         MaterialButton btnLogout = findViewById(R.id.btnLogout);
-
-        LinearLayout layoutRequesterActions = findViewById(R.id.layoutRequesterActions);
-        LinearLayout layoutOperatorActions = findViewById(R.id.layoutOperatorActions);
+        RecyclerView recyclerActions = findViewById(R.id.recyclerDashboardActions);
 
         tvWelcomeName.setText(sessionManager.getFullName());
         tvUsernameSub.setText("@" + sessionManager.getUsername());
 
+        List<DashboardActionAdapter.ActionItem> actions = new ArrayList<>();
         if (sessionManager.isPrintOperator()) {
             tvRoleBadge.setText(R.string.role_print_operator);
-            layoutOperatorActions.setVisibility(View.VISIBLE);
-            layoutRequesterActions.setVisibility(View.GONE);
+            actions.add(new DashboardActionAdapter.ActionItem(
+                    R.drawable.ic_list_jobs,
+                    getString(R.string.action_active_queue),
+                    getString(R.string.action_active_queue_desc),
+                    () -> openJobList(JobListActivity.MODE_OPERATOR_ACTIVE)
+            ));
+            actions.add(new DashboardActionAdapter.ActionItem(
+                    R.drawable.ic_history,
+                    getString(R.string.action_cancelled_history),
+                    getString(R.string.action_cancelled_history_desc),
+                    () -> openJobList(JobListActivity.MODE_OPERATOR_CANCELLED)
+            ));
+            actions.add(new DashboardActionAdapter.ActionItem(
+                    R.drawable.ic_person_add,
+                    getString(R.string.action_register_requester),
+                    getString(R.string.action_register_requester_desc),
+                    () -> startActivity(new Intent(this, RegisterRequesterActivity.class))
+            ));
         } else {
             tvRoleBadge.setText(R.string.role_staff_requester);
-            layoutRequesterActions.setVisibility(View.VISIBLE);
-            layoutOperatorActions.setVisibility(View.GONE);
+            actions.add(new DashboardActionAdapter.ActionItem(
+                    R.drawable.ic_add_job,
+                    getString(R.string.action_submit_job),
+                    getString(R.string.action_submit_job_desc),
+                    () -> startActivity(new Intent(this, SubmitEditJobActivity.class))
+            ));
+            actions.add(new DashboardActionAdapter.ActionItem(
+                    R.drawable.ic_list_jobs,
+                    getString(R.string.action_my_jobs),
+                    getString(R.string.action_my_jobs_desc),
+                    () -> openJobList(JobListActivity.MODE_REQUESTER_ACTIVE)
+            ));
         }
+
+        int spanCount = UiUtils.isWideScreen(this) ? Math.min(3, actions.size()) : 2;
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(this, spanCount);
+        gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                if (spanCount == 2 && actions.size() == 3 && position == 2) {
+                    return 2;
+                }
+                return 1;
+            }
+        });
+
+        recyclerActions.setLayoutManager(gridLayoutManager);
+        recyclerActions.setAdapter(new DashboardActionAdapter(actions));
 
         btnLogout.setOnClickListener(v -> {
             sessionManager.clearSession();
             redirectToLogin();
         });
-
-        // Staff Requester navigation
-        findViewById(R.id.cardSubmitJob).setOnClickListener(v ->
-                startActivity(new Intent(this, SubmitEditJobActivity.class))
-        );
-        findViewById(R.id.cardMyJobs).setOnClickListener(v ->
-                openJobList(JobListActivity.MODE_REQUESTER_ACTIVE)
-        );
-
-        // Print Operator navigation
-        findViewById(R.id.cardActiveQueue).setOnClickListener(v ->
-                openJobList(JobListActivity.MODE_OPERATOR_ACTIVE)
-        );
-        findViewById(R.id.cardCancelledHistory).setOnClickListener(v ->
-                openJobList(JobListActivity.MODE_OPERATOR_CANCELLED)
-        );
-        findViewById(R.id.cardRegisterRequester).setOnClickListener(v ->
-                startActivity(new Intent(this, RegisterRequesterActivity.class))
-        );
     }
 
     private void openJobList(String mode) {

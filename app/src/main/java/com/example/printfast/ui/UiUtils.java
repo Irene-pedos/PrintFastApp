@@ -1,14 +1,14 @@
 package com.example.printfast.ui;
 
+import android.content.Context;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-
-import com.google.android.material.appbar.MaterialToolbar;
 
 public final class UiUtils {
     private UiUtils() {
@@ -23,21 +23,26 @@ public final class UiUtils {
         });
     }
 
-    public static void setupToolbar(AppCompatActivity activity, MaterialToolbar toolbar, String title, boolean showBack) {
-        if (title != null) {
-            toolbar.setTitle(title);
+    public static void setupFloatingHeader(AppCompatActivity activity, int backButtonId, int titleViewId, String title) {
+        View backBtn = activity.findViewById(backButtonId);
+        if (backBtn != null) {
+            backBtn.setOnClickListener(v -> activity.finish());
         }
-        if (showBack) {
-            toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
-            toolbar.setNavigationOnClickListener(v -> activity.finish());
+        TextView tvTitle = activity.findViewById(titleViewId);
+        if (tvTitle != null && title != null) {
+            tvTitle.setText(title);
         }
+    }
+
+    public static boolean isWideScreen(Context context) {
+        return context.getResources().getConfiguration().screenWidthDp >= 600;
     }
 
     public static String formatPrintMode(String mode) {
         if ("colour".equalsIgnoreCase(mode)) {
             return "Colour";
         }
-        return "Black & White";
+        return "B&W";
     }
 
     public static String formatStatusLabel(String status) {

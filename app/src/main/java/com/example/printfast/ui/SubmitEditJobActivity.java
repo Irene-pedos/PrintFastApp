@@ -7,8 +7,6 @@ import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.view.View;
 import android.widget.ProgressBar;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,14 +14,16 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.IntentCompat;
 
 import com.example.printfast.R;
 import com.example.printfast.model.JobResponse;
 import com.example.printfast.model.PrintRequest;
 import com.example.printfast.network.ApiClient;
 import com.example.printfast.network.NetworkErrorUtils;
-import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -51,10 +51,9 @@ public class SubmitEditJobActivity extends AppCompatActivity {
     private TextInputEditText etDocumentTitle;
     private TextInputEditText etPageCount;
     private TextInputEditText etCopies;
-    private RadioGroup rgPrintMode;
-    private RadioButton rbBlackWhite;
-    private RadioButton rbColour;
-    private MaterialButton btnPickPdf;
+    private MaterialButtonToggleGroup togglePrintMode;
+    private MaterialCardView cardPdfPicker;
+    private TextView tvPickPdfLabel;
     private MaterialButton btnSaveJob;
     private TextView tvSelectedPdf;
     private TextView tvFormError;
@@ -81,14 +80,13 @@ public class SubmitEditJobActivity extends AppCompatActivity {
         setContentView(R.layout.activity_submit_edit_job);
         UiUtils.setupEdgeToEdge(this, findViewById(R.id.main));
 
-        editingJob = (PrintRequest) getIntent().getSerializableExtra(EXTRA_JOB);
+        editingJob = IntentCompat.getSerializableExtra(getIntent(), EXTRA_JOB, PrintRequest.class);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        UiUtils.setupToolbar(
+        UiUtils.setupFloatingHeader(
                 this,
-                toolbar,
-                editingJob != null ? getString(R.string.title_edit_job) : getString(R.string.title_submit_job),
-                true
+                R.id.btnBack,
+                R.id.tvToolbarTitle,
+                editingJob != null ? getString(R.string.title_edit_job) : getString(R.string.title_submit_job)
         );
 
         tilDocumentTitle = findViewById(R.id.tilDocumentTitle);
@@ -97,10 +95,9 @@ public class SubmitEditJobActivity extends AppCompatActivity {
         etDocumentTitle = findViewById(R.id.etDocumentTitle);
         etPageCount = findViewById(R.id.etPageCount);
         etCopies = findViewById(R.id.etCopies);
-        rgPrintMode = findViewById(R.id.rgPrintMode);
-        rbBlackWhite = findViewById(R.id.rbBlackWhite);
-        rbColour = findViewById(R.id.rbColour);
-        btnPickPdf = findViewById(R.id.btnPickPdf);
+        togglePrintMode = findViewById(R.id.togglePrintMode);
+        cardPdfPicker = findViewById(R.id.cardPdfPicker);
+        tvPickPdfLabel = findViewById(R.id.tvPickPdfLabel);
         btnSaveJob = findViewById(R.id.btnSaveJob);
         tvSelectedPdf = findViewById(R.id.tvSelectedPdf);
         tvFormError = findViewById(R.id.tvFormError);
@@ -111,16 +108,16 @@ public class SubmitEditJobActivity extends AppCompatActivity {
             etPageCount.setText(String.valueOf(editingJob.getPageCount()));
             etCopies.setText(String.valueOf(editingJob.getCopies()));
             if ("colour".equalsIgnoreCase(editingJob.getPrintMode())) {
-                rbColour.setChecked(true);
+                togglePrintMode.check(R.id.btnModeColour);
             } else {
-                rbBlackWhite.setChecked(true);
+                togglePrintMode.check(R.id.btnModeBlackWhite);
             }
-            btnPickPdf.setText(R.string.btn_replace_pdf);
+            tvPickPdfLabel.setText(R.string.btn_replace_pdf);
             btnSaveJob.setText(R.string.btn_update_job);
             tvSelectedPdf.setText("Current PDF kept (" + editingJob.getFilePath() + ")");
         }
 
-        btnPickPdf.setOnClickListener(v -> pdfPickerLauncher.launch(new String[]{"application/pdf"}));
+        cardPdfPicker.setOnClickListener(v -> pdfPickerLauncher.launch(new String[]{"application/pdf"}));
         btnSaveJob.setOnClickListener(v -> validateAndSubmit());
     }
 
@@ -171,7 +168,7 @@ public class SubmitEditJobActivity extends AppCompatActivity {
         String title = etDocumentTitle.getText() != null ? etDocumentTitle.getText().toString().trim() : "";
         String pageStr = etPageCount.getText() != null ? etPageCount.getText().toString().trim() : "";
         String copiesStr = etCopies.getText() != null ? etCopies.getText().toString().trim() : "";
-        String printMode = (rgPrintMode.getCheckedRadioButtonId() == R.id.rbColour) ? "colour" : "black_and_white";
+        String printMode = (togglePrintMode.getCheckedButtonId() == R.id.btnModeColour) ? "colour" : "black_and_white";
 
         boolean valid = true;
         if (title.isEmpty()) {
@@ -329,7 +326,7 @@ public class SubmitEditJobActivity extends AppCompatActivity {
 
     private void setLoading(boolean loading) {
         btnSaveJob.setEnabled(!loading);
-        btnPickPdf.setEnabled(!loading);
+        cardPdfPicker.setEnabled(!loading);
         progressSubmit.setVisibility(loading ? View.VISIBLE : View.GONE);
     }
 

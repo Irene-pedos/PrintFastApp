@@ -5,6 +5,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -57,15 +58,14 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
         Context ctx = holder.itemView.getContext();
 
         holder.tvJobTitle.setText(job.getDocumentTitle());
-        holder.tvRequesterName.setText("Requester: " + job.getRequesterName());
-        holder.tvRequesterName.setVisibility(
+        holder.tvRequesterName.setText(job.getRequesterName());
+        holder.layoutRequesterRow.setVisibility(
                 JobListActivity.MODE_REQUESTER_ACTIVE.equals(mode) ? View.GONE : View.VISIBLE
         );
 
-        String details = job.getPageCount() + " pages  •  "
-                + job.getCopies() + (job.getCopies() == 1 ? " copy  •  " : " copies  •  ")
-                + UiUtils.formatPrintMode(job.getPrintMode());
-        holder.tvJobDetails.setText(details);
+        holder.tvPagesValue.setText(String.valueOf(job.getPageCount()));
+        holder.tvCopiesValue.setText(String.valueOf(job.getCopies()));
+        holder.tvModeValue.setText(UiUtils.formatPrintMode(job.getPrintMode()));
 
         if (job.isCancelled() && job.getDeletedAt() != null) {
             holder.tvJobTimestamps.setText("Submitted: " + job.getCreatedAt() + "\nCancelled: " + job.getDeletedAt());
@@ -106,6 +106,12 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             holder.btnOpenPdf.setVisibility(View.VISIBLE);
             holder.btnOpenPdf.setOnClickListener(v -> listener.onOpenPdf(job));
         }
+
+        boolean hasActions = holder.btnEditJob.getVisibility() == View.VISIBLE
+                || holder.btnCancelJob.getVisibility() == View.VISIBLE
+                || holder.btnOpenPdf.getVisibility() == View.VISIBLE
+                || holder.btnAdvanceStatus.getVisibility() == View.VISIBLE;
+        holder.layoutJobActions.setVisibility(hasActions ? View.VISIBLE : View.GONE);
     }
 
     private void applyStatusStyle(Context ctx, TextView tvStatus, String status) {
@@ -147,9 +153,13 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
     static class JobViewHolder extends RecyclerView.ViewHolder {
         final TextView tvJobTitle;
         final TextView tvJobStatus;
+        final LinearLayout layoutRequesterRow;
         final TextView tvRequesterName;
-        final TextView tvJobDetails;
+        final TextView tvPagesValue;
+        final TextView tvCopiesValue;
+        final TextView tvModeValue;
         final TextView tvJobTimestamps;
+        final LinearLayout layoutJobActions;
         final MaterialButton btnEditJob;
         final MaterialButton btnCancelJob;
         final MaterialButton btnOpenPdf;
@@ -159,9 +169,13 @@ public class JobAdapter extends RecyclerView.Adapter<JobAdapter.JobViewHolder> {
             super(itemView);
             tvJobTitle = itemView.findViewById(R.id.tvJobTitle);
             tvJobStatus = itemView.findViewById(R.id.tvJobStatus);
+            layoutRequesterRow = itemView.findViewById(R.id.layoutRequesterRow);
             tvRequesterName = itemView.findViewById(R.id.tvRequesterName);
-            tvJobDetails = itemView.findViewById(R.id.tvJobDetails);
+            tvPagesValue = itemView.findViewById(R.id.tvPagesValue);
+            tvCopiesValue = itemView.findViewById(R.id.tvCopiesValue);
+            tvModeValue = itemView.findViewById(R.id.tvModeValue);
             tvJobTimestamps = itemView.findViewById(R.id.tvJobTimestamps);
+            layoutJobActions = itemView.findViewById(R.id.layoutJobActions);
             btnEditJob = itemView.findViewById(R.id.btnEditJob);
             btnCancelJob = itemView.findViewById(R.id.btnCancelJob);
             btnOpenPdf = itemView.findViewById(R.id.btnOpenPdf);
