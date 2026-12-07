@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">PrintFast</string>
+    <string name="app_subtitle">Campus Print Centre</string>
+
+    <string name="login_title">Sign in to PrintFast</string>
+    <string name="login_subtitle">Enter your staff requester or print operator credentials</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_sign_in">Sign In</string>
+
+    <string name="btn_logout">Sign Out</string>
+    <string name="role_staff_requester">Staff Requester</string>
+    <string name="role_print_operator">Print Operator</string>
+
+    <string name="action_submit_job">Submit Print Job</string>
+    <string name="action_submit_job_desc">Upload a PDF and enter page count, copies, and print mode</string>
+    <string name="action_my_jobs">My Print Jobs</string>
+    <string name="action_my_jobs_desc">Track status, edit pending jobs, or cancel requests</string>
+
+    <string name="action_active_queue">Active Print Queue</string>
+    <string name="action_active_queue_desc">View active requests, open PDFs, and update job status</string>
+    <string name="action_cancelled_history">Cancelled Jobs History</string>
+    <string name="action_cancelled_history_desc">Review cancelled requests and retained PDF files</string>
+    <string name="action_register_requester">Register Staff Requester</string>
+    <string name="action_register_requester_desc">Create a new staff requester account</string>
+
+    <string name="title_submit_job">Submit Print Job</string>
+    <string name="title_edit_job">Edit Pending Job</string>
+    <string name="hint_document_title">Document Title</string>
+    <string name="hint_page_count">Page Count</string>
+    <string name="hint_copies">Number of Copies</string>
+    <string name="label_print_mode">Print Mode</string>
+    <string name="mode_black_and_white">Black &amp; White</string>
+    <string name="mode_colour">Colour</string>
+    <string name="btn_pick_pdf">Select PDF File</string>
+    <string name="btn_replace_pdf">Replace PDF File (Optional)</string>
+    <string name="no_pdf_selected">No PDF selected yet</string>
+    <string name="btn_save_job">Submit Request</string>
+    <string name="btn_update_job">Save Changes</string>
+
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="btn_create_requester">Register Staff Requester</string>
+
+    <string name="btn_retry">Retry</string>
+    <string name="btn_open_external">Open External</string>
+</resources>

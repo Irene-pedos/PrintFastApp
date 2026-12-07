@@ -1,0 +1,16 @@
+PrintFast Campus Print Centre - Assessor Credentials & Configuration
+======================================================================
+
+Hosted API Base URL:
+http://printfastcampus.atwebpages.com/api/
+
+Preconfigured User Accounts (MySQL users table):
+1. Staff Requester
+   Username: staff_requester
+   Password: Staff@2026
+   Role: staff_requester
+
+2. Print Operator
+   Username: print_operator
+   Password: Operator@2026
+   Role: print_operator
