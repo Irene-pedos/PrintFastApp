@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="760" viewBox="0 0 760 760">
+  <rect width="760" height="760" fill="#0f172a"/>
+  <text x="380" y="38" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">PrintFast Entity Relationship Diagram (ERD)</text>
+  <text x="380" y="60" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle">Campus Print Centre - One-to-Many Relationship (Soft Delete via deleted_at)</text>
+
+  <!-- USERS Entity -->
+  <rect x="110" y="84" width="540" height="205" rx="14" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+  <rect x="110" y="84" width="540" height="42" rx="14" fill="#0f766e"/>
+  <rect x="110" y="112" width="540" height="14" fill="#0f766e"/>
+  <text x="380" y="111" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">USERS</text>
+
+  <line x1="110" y1="158" x2="650" y2="158" stroke="#334155" stroke-width="1"/>
+  <line x1="110" y1="190" x2="650" y2="190" stroke="#334155" stroke-width="1"/>
+  <line x1="110" y1="222" x2="650" y2="222" stroke="#334155" stroke-width="1"/>
+  <line x1="110" y1="254" x2="650" y2="254" stroke="#334155" stroke-width="1"/>
+
+  <line x1="230" y1="126" x2="230" y2="289" stroke="#334155" stroke-width="1"/>
+  <line x1="390" y1="126" x2="390" y2="289" stroke="#334155" stroke-width="1"/>
+  <line x1="450" y1="126" x2="450" y2="289" stroke="#334155" stroke-width="1"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e2e8f0">
+    <text x="126" y="147">INT</text><text x="245" y="147" font-weight="bold">user_id</text><text x="405" y="147" fill="#2dd4bf" font-weight="bold">PK</text><text x="465" y="147" fill="#94a3b8">AUTO_INCREMENT</text>
+    <text x="126" y="179">VARCHAR(100)</text><text x="245" y="179">full_name</text><text x="465" y="179" fill="#94a3b8">NOT NULL</text>
+    <text x="126" y="211">VARCHAR(50)</text><text x="245" y="211">username</text><text x="405" y="211" fill="#fbbf24" font-weight="bold">UK</text><text x="465" y="211" fill="#94a3b8">UNIQUE, NOT NULL</text>
+    <text x="126" y="243">VARCHAR(255)</text><text x="245" y="243">password_hash</text><text x="465" y="243" fill="#94a3b8">Bcrypt hash</text>
+    <text x="126" y="276">ENUM</text><text x="245" y="276">role</text><text x="465" y="276" fill="#94a3b8">staff_requester | print_operator</text>
+  </g>
+
+  <!-- Relationship Line (1 mandatory to 0..many) -->
+  <line x1="380" y1="289" x2="380" y2="375" stroke="#2dd4bf" stroke-width="2.5"/>
+  <!-- Mandatory 1 bars at USERS -->
+  <line x1="368" y1="298" x2="392" y2="298" stroke="#2dd4bf" stroke-width="2.5"/>
+  <line x1="368" y1="306" x2="392" y2="306" stroke="#2dd4bf" stroke-width="2.5"/>
+  <!-- Label -->
+  <rect x="336" y="317" width="88" height="24" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="380" y="333" fill="#2dd4bf" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">submits</text>
+  <!-- Zero-or-many crow's foot at PRINT_REQUESTS -->
+  <circle cx="380" cy="353" r="6" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.2"/>
+  <line x1="380" y1="359" x2="365" y2="375" stroke="#2dd4bf" stroke-width="2.5"/>
+  <line x1="380" y1="359" x2="395" y2="375" stroke="#2dd4bf" stroke-width="2.5"/>
+
+  <!-- PRINT_REQUESTS Entity -->
+  <rect x="80" y="375" width="600" height="362" rx="14" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+  <rect x="80" y="375" width="600" height="42" rx="14" fill="#0f766e"/>
+  <rect x="80" y="403" width="600" height="14" fill="#0f766e"/>
+  <text x="380" y="402" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">PRINT_REQUESTS</text>
+
+  <line x1="80" y1="449" x2="680" y2="449" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="481" x2="680" y2="481" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="513" x2="680" y2="513" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="545" x2="680" y2="545" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="577" x2="680" y2="577" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="609" x2="680" y2="609" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="641" x2="680" y2="641" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="673" x2="680" y2="673" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="705" x2="680" y2="705" stroke="#334155" stroke-width="1"/>
+
+  <line x1="205" y1="417" x2="205" y2="737" stroke="#334155" stroke-width="1"/>
+  <line x1="365" y1="417" x2="365" y2="737" stroke="#334155" stroke-width="1"/>
+  <line x1="425" y1="417" x2="425" y2="737" stroke="#334155" stroke-width="1"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e2e8f0">
+    <text x="96" y="438">INT</text><text x="220" y="438" font-weight="bold">request_id</text><text x="380" y="438" fill="#2dd4bf" font-weight="bold">PK</text><text x="440" y="438" fill="#94a3b8">AUTO_INCREMENT</text>
+    <text x="96" y="470">INT</text><text x="220" y="470" font-weight="bold">requester_id</text><text x="380" y="470" fill="#fbbf24" font-weight="bold">FK</text><text x="440" y="470" fill="#94a3b8">Required -> USERS.user_id (RESTRICT)</text>
+    <text x="96" y="502">VARCHAR(255)</text><text x="220" y="502">document_title</text><text x="440" y="502" fill="#94a3b8">NOT NULL</text>
+    <text x="96" y="534">INT</text><text x="220" y="534">page_count</text><text x="440" y="534" fill="#94a3b8">NOT NULL (&gt;= 1)</text>
+    <text x="96" y="566">INT</text><text x="220" y="566">copies</text><text x="440" y="566" fill="#94a3b8">NOT NULL (&gt;= 1)</text>
+    <text x="96" y="598">ENUM</text><text x="220" y="598">print_mode</text><text x="440" y="598" fill="#94a3b8">black_and_white | colour</text>
+    <text x="96" y="630">VARCHAR(255)</text><text x="220" y="630">file_path</text><text x="440" y="630" fill="#94a3b8">Required path to uploaded PDF</text>
+    <text x="96" y="662">ENUM</text><text x="220" y="662">status</text><text x="440" y="662" fill="#94a3b8">pending | in_progress | ready</text>
+    <text x="96" y="694">DATETIME</text><text x="220" y="694">created_at</text><text x="440" y="694" fill="#94a3b8">DEFAULT CURRENT_TIMESTAMP</text>
+    <text x="96" y="726">DATETIME</text><text x="220" y="726">deleted_at</text><text x="440" y="726" fill="#94a3b8">NULL until cancelled (soft delete)</text>
+  </g>
+</svg>

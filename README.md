@@ -11,7 +11,7 @@ Android (Java + XML) and PHP/MySQL system for managing campus print requests bet
 - `apk/app-debug.apk` — Installable Android APK
 - `backend/api/` — PHP REST API (`auth_login.php`, `list_jobs.php`, `submit_job.php`, `edit_job.php`, `cancel_job.php`, `update_status.php`, `download_pdf.php`, `register_requester.php`, `health.php`, `config.example.php`)
 - `backend/database/schema_and_seed.sql` — MySQL schema (`users`, `print_requests`) and preconfigured accounts
-- `backend/erd/erd.md` — Entity Relationship Diagram (keys, cardinalities, soft-delete rules)
+- `backend/erd/erd.md` & `backend/erd/erd.svg` — Entity Relationship Diagram (keys, cardinalities, soft-delete rules)
 - `backend/uploads/` — Protected PDF upload directory (direct access blocked by `.htaccess`)
 - `requirements.txt` — Hosted API URL and test credentials for assessment
 
