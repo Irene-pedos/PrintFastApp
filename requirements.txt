@@ -14,3 +14,6 @@ Preconfigured User Accounts (MySQL users table):
    Username: print_operator
    Password: Operator@2026
    Role: print_operator
+
+3. Codebase Project Link
+   https://github.com/Irene-pedos/PrintFastApp.git 
